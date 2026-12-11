@@ -4,11 +4,32 @@
     "about": "协会简介",
     "presidents": "历届负责人",
     "members": "优秀成员",
+    "projects": "项目展示",
     "aboutUs": "关于协会",
     "joinUs": "加入我们",
     "mainLabel": "主导航",
     "mobileLabel": "移动端导航",
     "toggleLabel": "展开或收起导航"
+  },
+  "projects": {
+    "title": "成员项目",
+    "gallery": {
+      "label": "项目轮播"
+    },
+    "entries": {
+      "associationWebsite": {
+        "name": "协会官网",
+        "description": "数智技术协会的信息门户，集中展示协会动态、成员介绍和技术资料。"
+      },
+      "resumeGrill": {
+        "name": "Resume Grill",
+        "description": "本地优先的求职工作台，支持修改简历、匹配岗位和练习模拟面试。"
+      },
+      "resumeGrillAgent": {
+        "name": "RG Agent",
+        "description": "支持 DSH 和 MCP 的求职工具，可按岗位要求核对简历、准备投递并跟踪进度。"
+      }
+    }
   },
   "footer": {
     "brandName": "数智技术协会",

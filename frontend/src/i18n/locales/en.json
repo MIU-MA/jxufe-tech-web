@@ -4,11 +4,32 @@
     "about": "About",
     "presidents": "Past Presidents",
     "members": "Members",
+    "projects": "Projects",
     "aboutUs": "About Us",
     "joinUs": "Join Us",
     "mainLabel": "Main navigation",
     "mobileLabel": "Mobile navigation",
     "toggleLabel": "Toggle navigation"
+  },
+  "projects": {
+    "title": "Member Projects",
+    "gallery": {
+      "label": "Project carousel"
+    },
+    "entries": {
+      "associationWebsite": {
+        "name": "DSA Website",
+        "description": "The association’s website for news, member profiles, and technical resources."
+      },
+      "resumeGrill": {
+        "name": "Resume Grill",
+        "description": "A local-first job-search workspace for editing résumés, matching roles, and practising interviews."
+      },
+      "resumeGrillAgent": {
+        "name": "RG Agent",
+        "description": "A job-search tool for DSH and MCP that helps review résumés against job requirements, prepare applications, and track progress."
+      }
+    }
   },
   "footer": {
     "brandName": "DSA Association",

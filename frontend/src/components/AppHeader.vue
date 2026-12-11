@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   BookOpen,
   ChevronDown,
+  FolderOpen,
   Info,
   Landmark,
   Languages,
@@ -185,6 +186,12 @@ onBeforeUnmount(() =>
             </div>
           </div>
           <RouterLink
+            to="/projects"
+            :class="linkClass(isActive('/projects'))"
+            :aria-current="isActive('/projects') ? 'page' : undefined"
+            >{{ $t('nav.projects') }}</RouterLink
+          >
+          <RouterLink
             to="/wiki"
             :class="linkClass(isActive('/wiki'))"
             :aria-current="isActive('/wiki') ? 'page' : undefined"
@@ -314,6 +321,15 @@ onBeforeUnmount(() =>
           />{{ $t(link.label) }}</RouterLink
         >
       </div>
+      <RouterLink
+        to="/projects"
+        :class="mobileLinkClass(isActive('/projects'))"
+        :aria-current="isActive('/projects') ? 'page' : undefined"
+        @click="closeAll"
+      >
+        <FolderOpen :size="16" :stroke-width="1.6" aria-hidden="true" />
+        {{ $t('nav.projects') }}
+      </RouterLink>
       <RouterLink
         to="/wiki"
         :class="mobileLinkClass(isActive('/wiki'))"

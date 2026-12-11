@@ -13,6 +13,14 @@
   --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
   --font-display: "Songti SC", "SimSun", "Noto Serif SC", serif;
 
+  --animate-project-marquee: project-marquee 24s linear infinite;
+
+  @keyframes project-marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
+
   --color-primary: #174a8b;
   --color-primary-light: #2f66a8;
   --color-primary-dark: #10345f;
