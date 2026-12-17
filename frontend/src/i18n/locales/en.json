@@ -13,21 +13,36 @@
   },
   "projects": {
     "title": "Member Projects",
-    "gallery": {
-      "label": "Project carousel"
-    },
+    "website": "Website",
+    "snapshot": "Last recorded GitHub star count",
     "entries": {
-      "associationWebsite": {
-        "name": "DSA Website",
-        "description": "The association’s website for news, member profiles, and technical resources."
+      "neuroNotes": {
+        "name": "NeuroNotes",
+        "description": "Link Markdown notes in a knowledge graph, view equations and code, and save changes offline."
+      },
+      "garmentAccounting": {
+        "name": "Garment Accounting",
+        "description": "Track piecework by batch on Android, calculate earnings from quantities and rates, and export to Excel."
       },
       "resumeGrill": {
         "name": "Resume Grill",
-        "description": "A local-first job-search workspace for editing résumés, matching roles, and practising interviews."
+        "description": "Keep résumés on your device, tailor each version to a role, and practise likely interview questions."
+      },
+      "associationWebsite": {
+        "name": "DSA Website",
+        "description": "Find news, recruitment updates and members’ notes in the association wiki, or ask the AI assistant."
+      },
+      "taskfoot": {
+        "name": "TaskFoot",
+        "description": "Track memory and disk usage for Windows development tasks and find temporary files left behind."
       },
       "resumeGrillAgent": {
         "name": "RG Agent",
-        "description": "A job-search tool for DSH and MCP that helps review résumés against job requirements, prepare applications, and track progress."
+        "description": "Find roles, review résumés and track each application and its résumé version with DSH or MCP."
+      },
+      "miuMa": {
+        "name": "MIUMA",
+        "description": "A personal blog for development notes and daily life, built with Vue and Nuxt."
       }
     }
   },

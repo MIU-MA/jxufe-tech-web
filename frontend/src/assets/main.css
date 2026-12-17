@@ -9,17 +9,20 @@
    主色 #174a8b · 深蓝 #10345f · 强调(暗红) #b4322d
    标题宋体 · 正文无衬线
    ========================================================= */
-@theme {
-  --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
-  --font-display: "Songti SC", "SimSun", "Noto Serif SC", serif;
-
-  --animate-project-marquee: project-marquee 24s linear infinite;
+@theme inline {
+  /* Start just before the loop boundary so the first project clears the faded edge. */
+  --animate-project-marquee: project-marquee var(--loop-time) linear calc(var(--lead) - var(--loop-time)) infinite;
 
   @keyframes project-marquee {
     to {
-      translate: -50% 0;
+      transform: translateX(-50%);
     }
   }
+}
+
+@theme {
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+  --font-display: "Songti SC", "SimSun", "Noto Serif SC", serif;
 
   --color-primary: #174a8b;
   --color-primary-light: #2f66a8;

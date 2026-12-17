@@ -13,21 +13,36 @@
   },
   "projects": {
     "title": "成员项目",
-    "gallery": {
-      "label": "项目轮播"
-    },
+    "website": "访问网站",
+    "snapshot": "GitHub 上次记录的 Star 数",
     "entries": {
-      "associationWebsite": {
-        "name": "协会官网",
-        "description": "数智技术协会的信息门户，集中展示协会动态、成员介绍和技术资料。"
+      "neuroNotes": {
+        "name": "NeuroNotes",
+        "description": "把 Markdown 笔记连成知识图谱，点击节点查看公式和代码，离线时也能保存。"
+      },
+      "garmentAccounting": {
+        "name": "记账星",
+        "description": "在手机上按批次记录加工件数和单价，自动汇总收入，一键导出 Excel 账单。"
       },
       "resumeGrill": {
         "name": "Resume Grill",
-        "description": "本地优先的求职工作台，支持修改简历、匹配岗位和练习模拟面试。"
+        "description": "在本地管理多份简历，按岗位要求调整经历，针对面试官可能追问的细节做练习。"
+      },
+      "associationWebsite": {
+        "name": "协会官网",
+        "description": "发布协会动态与招新信息，把成员经验和技术资料整理成维基，支持向 AI 助手提问。"
+      },
+      "taskfoot": {
+        "name": "TaskFoot",
+        "description": "追踪 Windows 开发任务的内存和磁盘占用，查看进程退出后留下的临时文件。"
       },
       "resumeGrillAgent": {
         "name": "RG Agent",
-        "description": "支持 DSH 和 MCP 的求职工具，可按岗位要求核对简历、准备投递并跟踪进度。"
+        "description": "通过 DSH 或 MCP 查找岗位、检查简历，记录每次投递用的版本和后续进展。"
+      },
+      "miuMa": {
+        "name": "MIUMA",
+        "description": "用 Vue 和 Nuxt 搭建的个人博客，记录开发笔记和生活随想。"
       }
     }
   },

@@ -23,6 +23,40 @@ function wikiRenderer() {
   }).renderWikiMarkdown
 }
 
+test('project stars retain zero counts and cache successful GitHub responses per owner', async t => {
+  const storage = new Map()
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) },
+  })
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'localStorage', original)
+    else delete globalThis.localStorage
+  })
+  const { fetchOwnerStars } = loadTs('frontend/src/composables/useProjectStars.ts')
+  const { signal } = new AbortController()
+  const requests = t.mock.method(globalThis, 'fetch', async url => {
+    if (url.includes('/offline/')) return { ok: false, status: 403 }
+    return {
+      ok: true,
+      json: async () => [
+        { full_name: 'org/first', stargazers_count: 0 },
+        { full_name: 'org/second', stargazers_count: 15 },
+        { full_name: 'org/invalid', stargazers_count: -1 },
+        { full_name: 'org/unknown' },
+      ],
+    }
+  })
+  const counts = await fetchOwnerStars('org', signal)
+  assert.deepEqual(counts, { 'org/first': 0, 'org/second': 15 })
+  await assert.rejects(fetchOwnerStars('offline', signal), /403/)
+  assert.deepEqual(await fetchOwnerStars('org', signal), counts)
+  const reloaded = loadTs('frontend/src/composables/useProjectStars.ts')
+  assert.deepEqual(await reloaded.fetchOwnerStars('org', signal), counts)
+  assert.equal(requests.mock.callCount(), 2)
+})
+
 test('wiki search combines category and keywords across title, summary and body', () => {
   const { filterWikiArticles } = loadTs('frontend/src/utils/wikiArticles.ts')
   const articles = [
