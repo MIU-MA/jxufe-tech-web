@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router';
 import { useScrollReveal } from '../composables/useScrollReveal';
 import { useArticles } from '../composables/useArticles';
 import { formatArticleDate as formatDate } from '../utils/dateTime';
+import CompetitionPreview from '../components/CompetitionPreview.vue';
 
 interface NewsItem {
   id: number
@@ -85,6 +86,8 @@ useScrollReveal()
               </ul>
             </div>
           </section>
+
+          <CompetitionPreview />
 
           <section class="fade-in-on-scroll bg-[var(--color-bg-alt)]">
             <div class="p-6 md:p-8">

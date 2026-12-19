@@ -2,83 +2,24 @@
 import { computed, ref } from 'vue'
 import { ArrowUpRight, BarChart3, Bot, Braces, ExternalLink, Trophy } from 'lucide-vue-next'
 import { RouterLink } from 'vue-router'
-
-type CompetitionKind = '全部' | '机器学习' | '数据科学' | '工程开发' | '智能体'
-
-interface CompetitionPlatform {
-  name: string
-  mark: string
-  description: string
-  kinds: CompetitionKind[]
-  accent: string
-  url: string
-  hint: string
-}
+import {
+  competitionKinds,
+  competitionPlatforms,
+  competitionSnapshotDate,
+  currentCompetitions,
+  type CompetitionKind,
+} from '../data/competitions'
 
 const activeKind = ref<CompetitionKind>('全部')
-const kinds: CompetitionKind[] = ['全部', '机器学习', '数据科学', '工程开发', '智能体']
-const platforms: CompetitionPlatform[] = [
-  {
-    name: 'Kaggle Competitions',
-    mark: 'K',
-    description: '从 Titanic 入门，到图像、文本、表格和生成式 AI 赛题，适合用 Notebook 练习建模和提交预测结果。',
-    kinds: ['机器学习', '数据科学'],
-    accent: 'bg-[#20beff] text-white',
-    url: 'https://www.kaggle.com/competitions',
-    hint: '适合入门与持续刷题',
-  },
-  {
-    name: '阿里云天池',
-    mark: '天',
-    description: '覆盖大模型、数据算法和工程开发，既有公开赛题，也有日常学习赛，适合中文资料和国内场景。',
-    kinds: ['机器学习', '数据科学', '工程开发', '智能体'],
-    accent: 'bg-[#ff6a00] text-white',
-    url: 'https://tianchi.aliyun.com/competition',
-    hint: '国内赛题与工程实践',
-  },
-  {
-    name: 'AIcrowd',
-    mark: 'AI',
-    description: '聚焦机器学习研究挑战，常见方向包括 NLP、计算机视觉、强化学习和模型评测。',
-    kinds: ['机器学习', '智能体'],
-    accent: 'bg-[#5b46f0] text-white',
-    url: 'https://www.aicrowd.com/challenges',
-    hint: '研究型 AI 挑战',
-  },
-  {
-    name: 'DrivenData',
-    mark: 'D',
-    description: '围绕教育、健康、环境和公共服务等真实问题组织数据科学竞赛，适合练习可复现的解决方案。',
-    kinds: ['机器学习', '数据科学'],
-    accent: 'bg-[#1f6f5b] text-white',
-    url: 'https://www.drivendata.org/competitors/',
-    hint: '真实问题与社会影响',
-  },
-  {
-    name: 'DataFountain',
-    mark: 'DF',
-    description: '面向数据科学和人工智能的中文竞赛平台，可以关注算法、知识图谱、自然语言处理等方向。',
-    kinds: ['机器学习', '数据科学'],
-    accent: 'bg-[#2457d6] text-white',
-    url: 'https://www.datafountain.cn/',
-    hint: '中文数据科学赛题',
-  },
-  {
-    name: '华为 ICT 大赛',
-    mark: 'H',
-    description: '围绕云计算、人工智能、大数据和物联网设计实践赛题，适合组队完成应用方案和技术实现。',
-    kinds: ['工程开发', '智能体'],
-    accent: 'bg-[#c9232b] text-white',
-    url: 'https://e.huawei.com/cn/talent/ict-academy/competition',
-    hint: '工程方案与团队协作',
-  },
-]
+const kinds = competitionKinds
+const platforms = competitionPlatforms
 
 const visiblePlatforms = computed(() =>
   activeKind.value === '全部'
     ? platforms
     : platforms.filter((platform) => platform.kinds.includes(activeKind.value)),
 )
+
 </script>
 
 <template>
@@ -148,6 +89,40 @@ const visiblePlatforms = computed(() =>
           </div>
         </a>
       </div>
+
+      <section class="mt-16 border-t border-border pt-8" aria-labelledby="current-competitions">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="mb-2 text-[11px] tracking-[.14em] text-primary">OPEN NOW</p>
+            <h2 id="current-competitions" class="m-0 font-display text-[26px] font-semibold text-text-heading">正在进行的比赛</h2>
+          </div>
+          <p class="m-0 text-xs text-text-muted">最近核对 {{ competitionSnapshotDate }} · 难度为协会参考</p>
+        </div>
+
+        <div class="mt-5 overflow-hidden border-y border-border">
+          <a
+            v-for="competition in currentCompetitions"
+            :key="competition.name"
+            :href="competition.url"
+            target="_blank"
+            rel="noreferrer noopener"
+            class="group grid gap-3 border-b border-border-light px-0 py-5 no-underline last:border-b-0 hover:no-underline md:grid-cols-[minmax(0,1.7fr)_140px_120px_150px_28px] md:items-center md:gap-5"
+          >
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h3 class="m-0 truncate text-[15px] font-medium text-text-heading group-hover:text-primary">{{ competition.name }}</h3>
+                <span class="text-xs text-text-muted">{{ competition.platform }}</span>
+              </div>
+              <p class="mt-1.5 mb-0 truncate text-xs text-text-secondary">{{ competition.note }}</p>
+            </div>
+            <span class="text-xs text-text-muted">{{ competition.category }}</span>
+            <span class="inline-flex w-fit items-center border border-border px-2 py-1 text-[11px] text-primary">{{ competition.difficulty }}</span>
+            <span class="text-xs tabular-nums text-text-secondary"><span class="text-text-muted">截止</span> {{ competition.deadline }}</span>
+            <ExternalLink :size="15" class="text-text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden="true" />
+          </a>
+        </div>
+        <p class="mt-3 mb-0 text-xs leading-[1.8] text-text-muted">比赛状态和截止时间会变化，点击条目进入官方页面确认报名条件、赛题说明和最终时间。</p>
+      </section>
 
       <section class="mt-14 grid gap-8 border-t border-border pt-8 md:grid-cols-[1fr_2fr] md:gap-14" aria-labelledby="start-here">
         <div>
