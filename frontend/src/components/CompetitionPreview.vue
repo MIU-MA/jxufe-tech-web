@@ -41,12 +41,12 @@ onMounted(async () => {
         :href="competition.url"
         target="_blank"
         rel="noreferrer noopener"
-        class="group flex items-center gap-3 border-b border-[var(--color-border-light)] py-3 last:border-b-0 no-underline hover:no-underline"
+        class="group grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-2 border-b border-[var(--color-border-light)] py-3 last:border-b-0 no-underline hover:no-underline sm:flex sm:items-center sm:gap-3"
       >
         <span class="min-w-0 flex-1 truncate text-[0.92em] text-[var(--color-text)] group-hover:text-[var(--color-primary)]">{{ competition.name }}</span>
-        <span class="hidden shrink-0 text-[0.78em] text-[var(--color-text-muted)] sm:block">{{ competition.platform }}</span>
-        <span class="shrink-0 text-[0.78em] tabular-nums text-[var(--color-text-secondary)]">截止 {{ competition.deadline }}</span>
-        <span class="shrink-0 border border-[var(--color-border)] px-1.5 py-0.5 text-[0.7em] text-[var(--color-primary)]">{{ competition.difficulty }}</span>
+        <span class="justify-self-end text-right text-[0.78em] text-[var(--color-text-muted)] sm:shrink-0">{{ competition.platform }}</span>
+        <span class="text-[0.78em] tabular-nums text-[var(--color-text-secondary)] sm:shrink-0">截止 {{ competition.deadline }}</span>
+        <span class="justify-self-end border border-[var(--color-border)] px-1.5 py-0.5 text-[0.7em] text-[var(--color-primary)] sm:shrink-0">{{ competition.difficulty }}</span>
       </a>
     </div>
   </section>
