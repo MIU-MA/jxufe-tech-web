@@ -13,6 +13,7 @@ import {
   MessageCircle,
   Moon,
   Sun,
+  Trophy,
   Users,
   X,
 } from 'lucide-vue-next'
@@ -192,6 +193,12 @@ onBeforeUnmount(() =>
             >{{ $t('nav.projects') }}</RouterLink
           >
           <RouterLink
+            to="/competitions"
+            :class="linkClass(isActive('/competitions'))"
+            :aria-current="isActive('/competitions') ? 'page' : undefined"
+            ><Trophy :size="15" :stroke-width="1.6" aria-hidden="true" />{{ $t('nav.competitions') }}</RouterLink
+          >
+          <RouterLink
             to="/wiki"
             :class="linkClass(isActive('/wiki'))"
             :aria-current="isActive('/wiki') ? 'page' : undefined"
@@ -330,6 +337,13 @@ onBeforeUnmount(() =>
         <FolderOpen :size="16" :stroke-width="1.6" aria-hidden="true" />
         {{ $t('nav.projects') }}
       </RouterLink>
+      <RouterLink
+        to="/competitions"
+        :class="mobileLinkClass(isActive('/competitions'))"
+        :aria-current="isActive('/competitions') ? 'page' : undefined"
+        @click="closeAll"
+        ><Trophy :size="16" :stroke-width="1.6" aria-hidden="true" />{{ $t('nav.competitions') }}</RouterLink
+      >
       <RouterLink
         to="/wiki"
         :class="mobileLinkClass(isActive('/wiki'))"
