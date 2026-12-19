@@ -1,24 +1,53 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { ArrowUpRight, BarChart3, Bot, Braces, ExternalLink, Trophy } from 'lucide-vue-next'
 import { RouterLink } from 'vue-router'
 import {
   competitionKinds,
   competitionPlatforms,
-  competitionSnapshotDate,
-  currentCompetitions,
   type CompetitionKind,
 } from '../data/competitions'
+import { fetchCurrentCompetitions, type CurrentCompetition } from '../api/competitions'
 
 const activeKind = ref<CompetitionKind>('全部')
 const kinds = competitionKinds
 const platforms = competitionPlatforms
+const currentCompetitions = ref<CurrentCompetition[]>([])
+const competitionUpdatedAt = ref<string | null>(null)
+const competitionLoading = ref(true)
+const competitionError = ref(false)
 
 const visiblePlatforms = computed(() =>
   activeKind.value === '全部'
     ? platforms
     : platforms.filter((platform) => platform.kinds.includes(activeKind.value)),
 )
+
+async function loadCurrentCompetitions() {
+  competitionLoading.value = true
+  competitionError.value = false
+  try {
+    const response = await fetchCurrentCompetitions()
+    currentCompetitions.value = response.competitions
+    competitionUpdatedAt.value = response.updatedAt
+  } catch {
+    competitionError.value = true
+  } finally {
+    competitionLoading.value = false
+  }
+}
+
+function formatUpdatedAt(value: string | null) {
+  if (!value) return '自动同步'
+  return new Intl.DateTimeFormat('zh-CN', {
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(value))
+}
+
+onMounted(() => { void loadCurrentCompetitions() })
 
 </script>
 
@@ -96,10 +125,13 @@ const visiblePlatforms = computed(() =>
             <p class="mb-2 text-[11px] tracking-[.14em] text-primary">OPEN NOW</p>
             <h2 id="current-competitions" class="m-0 font-display text-[26px] font-semibold text-text-heading">正在进行的比赛</h2>
           </div>
-          <p class="m-0 text-xs text-text-muted">最近核对 {{ competitionSnapshotDate }} · 难度为协会参考</p>
+          <p class="m-0 text-xs text-text-muted">{{ competitionLoading ? '正在同步官方列表' : `自动更新 ${formatUpdatedAt(competitionUpdatedAt)}` }} · 难度为协会参考</p>
         </div>
 
         <div class="mt-5 overflow-hidden border-y border-border">
+          <p v-if="competitionLoading" class="m-0 px-0 py-8 text-sm text-text-muted">正在同步 Kaggle 和天池的开放赛题…</p>
+          <p v-else-if="competitionError" class="m-0 px-0 py-8 text-sm text-text-muted">暂时无法同步官方列表，请稍后刷新。</p>
+          <p v-else-if="currentCompetitions.length === 0" class="m-0 px-0 py-8 text-sm text-text-muted">暂时没有检测到开放赛题。</p>
           <a
             v-for="competition in currentCompetitions"
             :key="competition.name"

@@ -10,19 +10,6 @@ export interface CompetitionPlatform {
   hint: string
 }
 
-export interface CurrentCompetition {
-  name: string
-  platform: string
-  category: string
-  difficulty: '入门' | '中等' | '进阶'
-  deadline: string
-  deadlineDate?: string
-  url: string
-  note: string
-}
-
-export const competitionSnapshotDate = '2026-12-18'
-
 export const competitionKinds: CompetitionKind[] = ['全部', '机器学习', '数据科学', '工程开发', '智能体']
 
 export const competitionPlatforms: CompetitionPlatform[] = [
@@ -79,68 +66,5 @@ export const competitionPlatforms: CompetitionPlatform[] = [
     accent: 'bg-[#c9232b] text-white',
     url: 'https://e.huawei.com/cn/talent/ict-academy/competition',
     hint: '工程方案与团队协作',
-  },
-]
-
-export const currentCompetitions: CurrentCompetition[] = [
-  {
-    name: 'Where the Wild Features Are',
-    platform: 'DrivenData',
-    category: '语音 / 机器学习',
-    difficulty: '中等',
-    deadline: '2027-01-19',
-    deadlineDate: '2027-01-19',
-    url: 'https://www.drivendata.org/competitions/',
-    note: '用真实数据完成预测，适合练习特征工程和模型验证。',
-  },
-  {
-    name: 'CCKS 2026 系列赛',
-    platform: '阿里云天池',
-    category: 'NLP / 大模型',
-    difficulty: '进阶',
-    deadline: '2026-12-31',
-    deadlineDate: '2026-12-31',
-    url: 'https://tianchi.aliyun.com/competition',
-    note: '围绕知识编辑、文本抽取和大模型评测设置多个任务。',
-  },
-  {
-    name: 'CCL 2026 系列赛',
-    platform: '阿里云天池',
-    category: '中文 NLP',
-    difficulty: '进阶',
-    deadline: '2026-12-31',
-    deadlineDate: '2026-12-31',
-    url: 'https://tianchi.aliyun.com/competition',
-    note: '适合对中文语言处理、知识图谱和文本任务感兴趣的同学。',
-  },
-  {
-    name: '国际工程智能大赛 · PNG2SVG',
-    platform: '阿里云天池',
-    category: '视觉 / 智能体',
-    difficulty: '进阶',
-    deadline: '2027-03-11',
-    deadlineDate: '2027-03-11',
-    url: 'https://tianchi.aliyun.com/competition',
-    note: '将工程图纸解析、矢量重建和结果校验组合成完整流程。',
-  },
-  {
-    name: 'OpenLET 具身智能挑战赛',
-    platform: '阿里云天池',
-    category: '机器人 / 工程开发',
-    difficulty: '进阶',
-    deadline: '2027-05-31',
-    deadlineDate: '2027-05-31',
-    url: 'https://tianchi.aliyun.com/competition/entrance/532515/introduction',
-    note: '赛季内持续报名，包含仿真、真机和工程部署环节。',
-  },
-  {
-    name: 'CHIP 2026 患者表型识别评测',
-    platform: '阿里云天池',
-    category: '医疗 NLP / 大模型',
-    difficulty: '进阶',
-    deadline: '2027-09-30',
-    deadlineDate: '2027-09-30',
-    url: 'https://tianchi.aliyun.com/competition',
-    note: '从生物医学全文中识别特定患者表型概念，偏研究型任务。',
   },
 ]

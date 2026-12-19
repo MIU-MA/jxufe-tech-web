@@ -1,9 +1,21 @@
 <script setup lang="ts">
 import { ArrowUpRight, Trophy } from 'lucide-vue-next'
+import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { currentCompetitions } from '../data/competitions'
+import { fetchCurrentCompetitions, type CurrentCompetition } from '../api/competitions'
 
-const competitions = currentCompetitions.slice(0, 3)
+const competitions = ref<CurrentCompetition[]>([])
+const loading = ref(true)
+
+onMounted(async () => {
+  try {
+    competitions.value = (await fetchCurrentCompetitions()).competitions.slice(0, 3)
+  } catch {
+    competitions.value = []
+  } finally {
+    loading.value = false
+  }
+})
 </script>
 
 <template>
@@ -21,6 +33,8 @@ const competitions = currentCompetitions.slice(0, 3)
     </div>
 
     <div class="mt-4 border-y border-[var(--color-border-light)]">
+      <p v-if="loading" class="m-0 py-5 text-sm text-[var(--color-text-muted)]">正在同步当前比赛…</p>
+      <p v-else-if="competitions.length === 0" class="m-0 py-5 text-sm text-[var(--color-text-muted)]">暂时没有检测到开放赛题。</p>
       <a
         v-for="competition in competitions"
         :key="competition.name"
